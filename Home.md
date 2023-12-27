@@ -18,6 +18,25 @@ Welcome to the trunk-recorder-node-red-stats wiki!
 6) Back in the **MQTT Node** change the **Topic Field** to the topic that you set in the MQTT Status Plugin.
 ****By Default**** it's "topic": "robotastic/feeds", in the plugin so you would enter **robotastic/#** into the topic field in node-red and click ![image](https://github.com/s3m1s0n1c/trunk-recorder-node-red-stats/assets/21308820/3841249a-fa86-4f03-9f34-ff0c3f2bb8df) in the top right hand corner
 
+7) Goto the ![image](https://github.com/s3m1s0n1c/trunk-recorder-node-red-stats/assets/21308820/3cb7346e-e6b4-4806-8bde-5f364b5595c1) Block and double click on it.
 
+8) Change anything in here to what you put in the MQTT status Plugin
+****By Default**** it's "topic": "robotastic/feeds", in the plugin so you would enter **feeds/system or feeds/recorders etc** into the topic field 
 
-7) 
+**Everthing should now work!!**
+
+For persistent data, it's recommended to save context storage to disk by editing the node-red settings.js:
+
+   ``` contextStorage: {
+        default: {
+            module:"localfilesystem",
+            config: {
+                flushInterval: 60
+           }
+        },
+        memoryOnly: {
+            module: 'memory'
+        },
+    },
+
+```
